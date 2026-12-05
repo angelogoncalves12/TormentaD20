@@ -739,7 +739,7 @@ function mEntrar(criar) {
     if (String(s).length < 4)
         return msg('A senha precisa ter pelo menos 4 caracteres.');
     msg('Conectando…');
-    api('POST', '', { acao: criar ? 'criar' : 'entrar', sala: c, nome: nome, senha: s, dono: criar ? '' : String($('mKeyE').value || '').trim() }, function (j) {
+    api('POST', '', { acao: criar ? 'criar' : 'entrar', sala: c, nome: nome, senha: s, dono: criar ? '' : String($('mKeyE').value || '').trim() }, function (j, st) {
         if (j && j.ok) {
             SALA = { c: c, n: j.nome || nome, t: j.token, j: j.jid, d: j.dono || '' };
             saveSala();
@@ -753,7 +753,7 @@ function mEntrar(criar) {
             return;
         }
         var m = { existe: 'Já existe uma mesa com esse nome.', sala_inexistente: 'Mesa não encontrada. Confira o nome ou crie a mesa.', senha: 'Senha incorreta.', senha_curta: 'A senha precisa ter pelo menos 4 caracteres.', muitas: 'Muitas tentativas. Aguarde um minuto.' };
-        msg(j ? (m[j.erro] || j.erro) : 'Falha de conexão com o servidor.');
+        msg(j ? (m[j.erro] || ('Erro do servidor: ' + j.erro)) : (st == 404 ? 'API não encontrada (/api/mesa). Confira se a pasta api está na raiz do projeto e se houve novo deploy.' : st == 0 ? 'Sem conexão com o servidor. Abra ' + location.origin + '/api/mesa?status=1 em outra aba para diagnosticar (veja as dicas do assistente).' : 'Erro do servidor (' + st + '). Veja os Logs da Vercel de /api/mesa.'));
     });
 }
 function resumo() { return { nome: S.nome || 'Sem nome', raca: S.raca == '—' ? '' : S.raca, cls: S.classes.map(function (c) { return c.c + ' ' + c.n; }).join('/'), pv: S.pv || 0, pvM: pvMax(), pm: S.pm || 0, pmM: pmMax(), def: defesa(), foto: S.fotoT || '' }; }

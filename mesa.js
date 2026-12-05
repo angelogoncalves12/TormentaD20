@@ -1,9 +1,13 @@
 // API das mesas (Vercel Serverless + Upstash Redis REST).
 // Chaves: sala:<slug>:meta (JSON), sala:<slug>:fichas (hash id -> JSON), sala:<slug>:log (lista).
 const crypto = require('crypto');
-const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-const TOK = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
-const SECRET = process.env.SALA_SECRET || TOK || '';
+const env = process.env;
+const pick = (re, ex) => { const k = Object.keys(env).find((n) => re.test(n) && !(ex && ex.test(n))); return k ? env[k] : undefined; };
+// Aceita KV_*, UPSTASH_* ou qualquer prefixo personalizado (ex.: STORAGE_REST_API_URL).
+let URL_ = env.KV_REST_API_URL || env.UPSTASH_REDIS_REST_URL || pick(/_REST_API_URL$|_REST_URL$/);
+const TOK = env.KV_REST_API_TOKEN || env.UPSTASH_REDIS_REST_TOKEN || pick(/_REST_API_TOKEN$|_REST_TOKEN$/, /READ_ONLY/);
+if (URL_ && !/^https?:\/\//.test(URL_)) URL_ = 'https://' + URL_;
+const SECRET = env.SALA_SECRET || TOK || '';
 const OKC = /^[\w\-]{3,40}$/;
 const OKI = /^[\w\-]{4,40}$/;
 const TTL = 7776000; // 90 dias
@@ -31,8 +35,13 @@ async function limite(req, c) { // 10 tentativas de senha por minuto por IP e me
 
 module.exports = async (req, res) => {
   try {
-    if (!URL_ || !TOK) return res.status(500).json({ erro: 'Banco não configurado' });
     const q = req.query || {};
+    if (req.method === 'GET' && q.status) { // diagnóstico: abra /api/mesa?status=1
+      let ping = 'não testado';
+      if (URL_ && TOK) { try { ping = await redis(['PING']); } catch (e) { ping = 'erro: ' + String(e.message || e).slice(0, 120); } }
+      return res.status(200).json({ api: 'ok', banco_configurado: !!(URL_ && TOK), url_do_banco: !!URL_, token_do_banco: !!TOK, ping });
+    }
+    if (!URL_ || !TOK) return res.status(500).json({ erro: 'Banco não configurado: conecte o Upstash Redis ao projeto e faça um novo deploy' });
     const b = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
 
     // ---- criar / entrar (sem token)
