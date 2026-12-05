@@ -37,6 +37,16 @@ Ficha automatizada de **Tormenta20 (Jogo do Ano)** para jogar online com o grupo
 - Cada **jogador** vê só a própria ficha e as próprias rolagens, e pode ter 1 ficha na mesa.
 - Dados d4, d6, d8, d20 e d100.
 
+## Como usar
+
+**Jogadores e Mestres: é só abrir o link, sem instalar nem hospedar nada.**
+
+👉 **https://tormentad20.vercel.app/**
+
+- Abra o link no celular ou no computador e crie ou abra seu personagem.
+- Para jogar em grupo, vá na aba **Mesa**: o Mestre cria a mesa com nome e senha, e os jogadores entram com os mesmos dados.
+- A ficha fica salva no seu navegador. Dá para baixar uma cópia (.html ou .json) para guardar ou levar a outro aparelho.
+
 ## Como funciona
 
 ```
@@ -50,13 +60,21 @@ package.json    Metadados mínimos do projeto
 - Sem a API (por exemplo, abrindo o arquivo direto no computador), a ficha funciona normalmente, só a aba **Mesa** fica indisponível.
 - O JavaScript foi convertido para ES5 para rodar em navegadores mais antigos. Não há dependências nem etapa de build para quem for só publicar.
 
-## Como publicar na Vercel
+## Quer a sua própria cópia? (fork e hospedagem)
 
-1. Coloque os arquivos na raiz do repositório e faça push.
+**Isso é totalmente opcional.** Quem só quer jogar usa o link acima.
+
+Você é livre para fazer **fork** do repositório e hospedar onde preferir (Vercel, outro serviço, servidor próprio). As mesas online dependem da API em `api/mesa.js` e de um banco Redis. Sem elas, a ficha continua funcionando normalmente, só a aba **Mesa** fica indisponível.
+
+Passo a passo para publicar na **Vercel**:
+
+1. Faça o fork, ou coloque os arquivos na raiz de um repositório seu, e conecte o repositório à Vercel.
 2. No projeto da Vercel, vá em **Storage** (ou **Marketplace**) e conecte um banco **Upstash Redis** (há plano gratuito). As variáveis de ambiente são criadas sozinhas. A API aceita `KV_REST_API_URL` e `KV_REST_API_TOKEN`, ou `UPSTASH_REDIS_REST_URL` e `UPSTASH_REDIS_REST_TOKEN`.
 3. Opcional: crie a variável `SALA_SECRET` com um texto longo e aleatório. Sem ela, o servidor usa o token do banco como chave.
 4. Faça um novo deploy (**Redeploy**) para as variáveis passarem a valer.
-5. Abra o link do projeto, vá na aba **Mesa** e crie uma mesa para testar.
+5. Abra o seu link, vá na aba **Mesa** e crie uma mesa para testar.
+
+Mesas e fichas de cada hospedagem são separadas: quem usa a sua cópia não enxerga as mesas do link oficial, e vice-versa.
 
 ## Segurança e privacidade
 
@@ -80,6 +98,11 @@ package.json    Metadados mínimos do projeto
 - **Tormenta20** e seu universo pertencem à **Jambô Editora** e aos seus autores. Este projeto é uma obra de fã, sem fins lucrativos.
 - O repositório contém apenas resumos curtos de regras para fins de automação. Para jogar de verdade, compre o livro.
 - As regras da casa são do **Códice do Aço**, a mesa de quem criou o projeto.
+- Código feito com ajuda do **Claude (Anthropic)** e revisado pelo autor.
+
+## Licença
+
+Defina aqui a licença que preferir (por exemplo MIT) antes de tornar o repositório público. Enquanto isso não for definido, deixe combinado no texto que o fork e a rehospedagem são liberados.
 - Código feito com ajuda do **Claude (Anthropic)** e revisado pelo autor.
 
 ## Licença
