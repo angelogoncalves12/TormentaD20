@@ -32,9 +32,12 @@ Ficha automatizada de **Tormenta20 (Jogo do Ano)** para jogar online com o grupo
 - Armaduras pesadas limitam o deslocamento a 6 m, montaria vai a 15 m.
 
 **Mesas online**
-- Criar mesa com nome e senha, e entrar informando os dois.
-- O **Mestre** (quem criou) vê todas as fichas e todas as rolagens e pode ter várias fichas.
-- Cada **jogador** vê só a própria ficha e as próprias rolagens, e pode ter 1 ficha na mesa.
+- Criar mesa com nome e senha, e entrar informando os dois. Dá para participar de **várias mesas**, cada uma com suas fichas.
+- O **Mestre** (quem criou) vê todas as fichas e todas as rolagens e pode **abrir e editar a ficha de um jogador em tempo real**. As alterações aparecem na tela do jogador em até cerca de 20 segundos.
+- Cada **jogador** vê só a própria ficha e as próprias rolagens, e pode ter 1 ficha por mesa.
+- **NPCs e inimigos** criados pelo Mestre nunca aparecem para os jogadores: o servidor só entrega a cada jogador as fichas dele.
+- Uma ficha só vai para a mesa se você **aceitar**: o app pergunta "Adicionar esta ficha à mesa?" e dá para dizer não (a ficha fica só no seu aparelho).
+- **Biblioteca de personagens:** fichas guardadas no aparelho, agrupadas por mesa, com abrir, duplicar, excluir e adicionar ou tirar da mesa.
 - Dados d4, d6, d8, d20 e d100.
 
 ## Como usar
@@ -88,9 +91,8 @@ Mesas e fichas de cada hospedagem são separadas: quem usa a sua cópia não enx
 
 - Não inclui a lista completa de poderes de classe e magias do livro. Você cadastra os que o personagem tiver.
 - A divisão das armas entre simples, marciais e exóticas segue a ordem da tabela do livro, que é uma dedução.
-- Não achei no livro a penalidade por falta de proficiência, então a ficha só avisa e não aplica nada.
 - O teste de Sanidade rola Vontade, porque o guia da mesa não define a perícia.
-- Se dois aparelhos editarem a mesma ficha ao mesmo tempo, vale a última gravação.
+- Se o Mestre e o jogador editarem a mesma ficha ao mesmo tempo, vale quem gravar por último. A sincronização consulta o servidor a cada 20 segundos (consome comandos do plano gratuito do Upstash).
 - Foi testado num navegador de teste e com um banco simulado, mas pouco em uso real.
 
 ## Créditos e aviso legal
@@ -103,8 +105,3 @@ Mesas e fichas de cada hospedagem são separadas: quem usa a sua cópia não enx
 ## Licença
 
 Defina aqui a licença que preferir (por exemplo MIT) antes de tornar o repositório público. Enquanto isso não for definido, deixe combinado no texto que o fork e a rehospedagem são liberados.
-- Código feito com ajuda do **Claude (Anthropic)** e revisado pelo autor.
-
-## Licença
-
-Defina aqui a licença que preferir (por exemplo MIT) antes de tornar o repositório público.

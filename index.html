@@ -91,7 +91,7 @@ details summary{cursor:pointer;color:var(--ac);margin:6px 0;font-weight:600}
    <div class="g g2">
     <div><label>Nome</label><input data-p="nome"></div><div><label>Jogador</label><input data-p="jog"></div>
     <div><label>Raça (aplica modificadores e habilidades)</label><select id="raca" data-p="raca"></select></div><div><label>Origem</label><input data-p="origem"></div>
-    <div><label>Divindade</label><input data-p="div"></div><div><label>XP <span id="xph"></span></label><input type="number" data-p="xp"></div>
+    <div><label>Tipo da ficha</label><select data-p="tipo"><option>Personagem</option><option>NPC</option><option>Inimigo</option></select></div><div><label>Divindade</label><input data-p="div"></div><div><label>XP <span id="xph"></span></label><input type="number" data-p="xp"></div>
    </div></div>
   <div class="box"><h2>Classes e níveis</h2><div id="cls"></div><button class="b" data-a="addClass">+ Classe</button><p class="mu" id="clsinfo"></p></div>
   <div class="box"><h2>Atributos</h2><button class="b" data-a="rollAttr">Rolar atributos (4d6)</button>
@@ -124,7 +124,7 @@ details summary{cursor:pointer;color:var(--ac);margin:6px 0;font-weight:600}
  <div class="box alert" id="morr" style="display:none"><h2>Morrendo (0 PV ou menos)</h2><p class="mu">No seu turno, teste de Fortitude ou Vontade; a CD sobe a cada rodada.</p>
   <div class="row"><div class="s"><label>CD</label><input type="number" id="mcd" value="10" style="width:80px"></div><button class="b p" data-a="morr" data-p="Fortitude">Fortitude</button><button class="b p" data-a="morr" data-p="Vontade">Vontade</button></div></div>
  <div class="box"><h2>Socorrer aliado (Cura)</h2><div class="row"><select id="scond"><option value="n">Condição normal (1d4 PV)</option><option value="f">Socorrista ferido (desvantagem; pior de 2d4)</option><option value="r">Com recursos (vantagem; 2d4 PV)</option></select><button class="b p s" data-a="socorro">Rolar Cura</button></div></div>
- <div class="box"><h2>Ataques</h2><label><input type="checkbox" data-p="montado"> Montado (deslocamento 15 m; manobras exigem Cavalgar CD 10–15)</label><div id="atks" style="margin-top:8px"></div><button class="b p" data-a="addAtk">+ Ataque</button>
+ <div class="box"><h2>Ataques</h2><label><input type="checkbox" data-p="atqEsc"> Atacou com escudo (perde o bônus de CA do escudo até o próximo turno)</label><br><label><input type="checkbox" data-p="montado"> Montado (deslocamento 15 m; manobras exigem Cavalgar CD 10–15)</label><div id="atks" style="margin-top:8px"></div><button class="b p" data-a="addAtk">+ Ataque</button>
   <p class="mu">Escolha uma arma (Tabela 3-3 + regras da mesa) ou edite à mão. Crítico: margem de ameaça e multiplicador; só os dados são multiplicados.</p></div>
 </section>
 
@@ -158,24 +158,25 @@ details summary{cursor:pointer;color:var(--ac);margin:6px 0;font-weight:600}
  <div class="box"><h2>Minhas rolagens</h2><div id="hist"></div></div></section>
 
 <section id="s6">
- <div id="mOut"><div class="two">
-  <div class="box"><h2>Criar mesa</h2><p class="mu">Você será o Mestre: vê todas as fichas e rolagens e pode ter várias fichas (NPCs).</p>
+ <div class="box"><h2>Minhas mesas</h2><p class="mu">Você pode participar de várias mesas e ter fichas diferentes em cada uma.</p><div id="mmesas"></div></div>
+ <details class="box" id="mOut" open><summary>Criar ou entrar em uma mesa</summary><div class="two" style="margin-top:8px">
+  <div><h3>Criar mesa</h3><p class="mu">Você será o Mestre: vê todas as fichas e rolagens e pode ter várias fichas (NPCs e inimigos).</p>
    <label>Nome da mesa</label><input id="mNomeC" maxlength="40" autocomplete="off"><label style="margin-top:6px">Senha (mín. 4)</label><input id="mSenC" type="password" maxlength="60" autocomplete="off">
    <button class="b p" data-a="mCriar" style="margin-top:8px;width:100%">Criar mesa</button></div>
-  <div class="box"><h2>Entrar em uma mesa</h2><p class="mu">Informe o nome e a senha definidos pelo Mestre. Você vê só a sua ficha.</p>
+  <div><h3>Entrar em uma mesa</h3><p class="mu">Informe o nome e a senha definidos pelo Mestre. Você vê só a sua ficha.</p>
    <label>Nome da mesa</label><input id="mNomeE" maxlength="40" autocomplete="off"><label style="margin-top:6px">Senha</label><input id="mSenE" type="password" maxlength="60" autocomplete="off">
    <details><summary>Sou o Mestre em outro aparelho</summary><label>Chave do mestre</label><input id="mKeyE" autocomplete="off"></details>
    <button class="b p" data-a="mEntrar" style="margin-top:8px;width:100%">Entrar</button></div>
- </div><p class="mu" id="ms"></p></div>
+ </div><p class="mu" id="ms"></p></details>
  <div id="mIn" style="display:none">
-  <div class="box"><h2 id="mTit"></h2><p class="mu" id="mPapel"></p><p class="mu" id="mkey"></p><p class="mu" id="ms2"></p>
-   <div class="row"><button class="b" data-a="mAtual">Atualizar</button><button class="b" data-a="mSair">Sair da mesa</button></div></div>
-  <div class="two"><div class="box"><h2>Fichas</h2><div id="mlist"></div></div><div class="box"><h2>Rolagens</h2><div id="mlog"></div></div></div>
+  <div class="box"><h2 id="mTit"></h2><p class="mu" id="mPapel"></p><p class="mu" id="mkey"></p><p class="mu" id="ms2"></p><div id="mvinc"></div><div class="row"><button class="b" data-a="mAtual">Atualizar</button></div></div>
+  <div class="two"><div class="box"><h2>Fichas na mesa</h2><div id="mlist"></div></div><div class="box"><h2>Rolagens</h2><div id="mlog"></div></div></div>
  </div>
 </section>
 </main>
 <div id="roll"></div>
-<div id="chp" class="modal"><div class="mb"><h2>Meus personagens</h2><p class="mu">Fichas guardadas neste navegador. Mestres podem ter quantas quiser (NPCs).</p><div id="cl"></div><div class="row"><button class="b p" data-a="chNew">+ Nova ficha</button><button class="b" data-a="chClose">Fechar</button></div></div></div>
+<div id="ask" class="modal"><div class="mb"><h2 id="askT"></h2><p class="mu" id="askD"></p><div class="row"><button class="b p" data-a="askSim">Sim, adicionar</button><button class="b" data-a="askNao">Não, só no meu aparelho</button></div></div></div>
+<div id="chp" class="modal"><div class="mb"><h2>Meus personagens</h2><p class="mu">Fichas guardadas neste aparelho, agrupadas por mesa. Só vai para uma mesa a ficha que você escolher adicionar.</p><div id="cl"></div><div class="row"><button class="b p" data-a="chNew" data-t="Personagem">+ Personagem</button><button class="b" data-a="chNew" data-t="NPC">+ NPC</button><button class="b" data-a="chNew" data-t="Inimigo">+ Inimigo</button></div><div class="row"><button class="b" data-a="chClose">Fechar</button></div></div></div>
 <script type="application/json" id="saved">null</script>
 <script>
 if(!Object.assign)Object.assign=function(t){for(var i=1;i<arguments.length;i++){var s=arguments[i];if(s)for(var k in s)if(Object.prototype.hasOwnProperty.call(s,k))t[k]=s[k]}return t};
@@ -260,7 +261,7 @@ var cdc = function (c) { return 10 + (+c || 0) + at(S.chave) + eff('cd'); };
 var sanMax = function () { return 10 + at('sab') + eff('san'); };
 var XPT = [0, 1000, 3000, 6000, 10000, 15000, 21000, 28000, 36000, 45000, 55000, 66000, 78000, 91000, 105000, 120000, 136000, 153000, 171000, 190000];
 var ALV = __spreadArray(__spreadArray(__spreadArray([], A.map(function (a) { return [a, AN[a]]; }), true), [['pv', 'PV'], ['pm', 'PM'], ['def', 'Defesa'], ['desl', 'Deslocamento (m)'], ['cd', 'CD das magias'], ['atq', 'Ataque (todos)'], ['dano', 'Dano (todos)'], ['tr', 'Perícias treinadas extras'], ['san', 'Sanidade máxima'], ['semRed', 'Desl. não reduzido por carga'], ['penA', 'Penalidade de armadura extra (negativa)'], ['descMin', 'Recuperação mínima = nível']], false), PER.map(function (p) { return ['p:' + p.n, 'Perícia: ' + p.n]; }), true);
-var blank = function () { return ({ nome: '', jog: '', raca: '—', origem: '', div: '', xp: 0, classes: [{ c: 'Guerreiro', n: 1 }], attr: { for: 0, des: 0, con: 0, int: 0, sab: 0, car: 0 }, rac: { for: 0, des: 0, con: 0, int: 0, sab: 0, car: 0 }, pv: 0, pm: 0, pvTemp: 0, pvO: 0, pmO: 0, arm: 0, esc: 0, defO: 0, deslB: 9, chave: 'int', extraT: 0, per: PER.map(function () { return ({ t: 0, o: 0 }); }), atks: [], pds: [], mgs: [], its: [], din: 0, notas: '', foto: '', fotoT: '', nata: false, san: null, montado: false }); };
+var blank = function () { return ({ nome: '', jog: '', raca: '—', origem: '', div: '', xp: 0, classes: [{ c: 'Guerreiro', n: 1 }], attr: { for: 0, des: 0, con: 0, int: 0, sab: 0, car: 0 }, rac: { for: 0, des: 0, con: 0, int: 0, sab: 0, car: 0 }, pv: 0, pm: 0, pvTemp: 0, pvO: 0, pmO: 0, arm: 0, esc: 0, defO: 0, deslB: 9, chave: 'int', extraT: 0, per: PER.map(function () { return ({ t: 0, o: 0 }); }), atks: [], pds: [], mgs: [], its: [], din: 0, notas: '', foto: '', fotoT: '', nata: false, san: null, montado: false, tipo: 'Personagem', mesa: '', recusou: '', atqEsc: false }); };
 var S, emb = null, okStore = true;
 try {
     emb = JSON.parse(document.getElementById('saved').textContent);
@@ -336,8 +337,10 @@ var limCarga = function () { var f = at('for'); return Math.max(10 + (f >= 0 ? 2
 var sobre = function () { return espUsados() > limCarga(); };
 var pen = function () { var _a, _b; return (((_a = ARM[S.arm]) === null || _a === void 0 ? void 0 : _a[2]) || 0) + (((_b = ESC[S.esc]) === null || _b === void 0 ? void 0 : _b[2]) || 0) + (sobre() ? -5 : 0) + eff('penA'); };
 var desl = function () { return S.montado ? 15 : Math.min(Math.max(0, (+S.deslB || 0) + eff('desl') - (sobre() && !eff('semRed') ? 3 : 0)), S.arm >= 6 ? 6 : 99); };
-var defesa = function () { var _a, _b; return 10 + at('des') + (((_a = ARM[S.arm]) === null || _a === void 0 ? void 0 : _a[1]) || 0) + (((_b = ESC[S.esc]) === null || _b === void 0 ? void 0 : _b[1]) || 0) + (+S.defO || 0) + eff('def'); };
-function sk(i) { var p = PER[i], s = S.per[i]; return half() + at(p.a) + (s.t ? trein() : 0) + ((p.p == 1 || (p.p == 2 && S.nata)) ? pen() : 0) + (+s.o || 0) + eff('p:' + p.n); }
+var pesada = function () { return S.arm >= 6; };
+var defesa = function () { var _a, _b; return 10 + (pesada() ? 0 : at('des')) + (((_a = ARM[S.arm]) === null || _a === void 0 ? void 0 : _a[1]) || 0) + (S.atqEsc ? 0 : (((_b = ESC[S.esc]) === null || _b === void 0 ? void 0 : _b[1]) || 0)) + (+S.defO || 0) + eff('def'); };
+var penNP = function () { return (S.arm >= 6 && !profC('p') ? ARM[S.arm][2] : 0) + (S.esc > 0 && !profC('e') ? ESC[S.esc][2] : 0); };
+function sk(i) { var p = PER[i], s = S.per[i]; return half() + at(p.a) + (s.t ? trein() : 0) + ((p.p == 1 || (p.p == 2 && S.nata)) ? pen() : ((p.a == 'for' || p.a == 'des') ? penNP() : 0)) + (+s.o || 0) + eff('p:' + p.n); }
 var skByName = function (n) { return sk(PER.findIndex(function (p) { return p.n === n; })); };
 var cd = function () { return 10 + at(S.chave) + eff('cd'); };
 function ptsGasto() { var c = { '-1': -1, 0: 0, 1: 1, 2: 2, 3: 4, 4: 7 }; return A.reduce(function (a, k) { var _a; return a + ((_a = c[S.attr[k]]) !== null && _a !== void 0 ? _a : (S.attr[k] > 4 ? 7 + (S.attr[k] - 4) * 3 : 0)); }, 0); }
@@ -409,7 +412,7 @@ function calc() {
     $('pts').textContent = ptsGasto();
     $('pts').style.color = ptsGasto() > 10 ? 'var(--ac)' : '';
     $('lim').textContent = L;
-    $('penh').textContent = "Penalidade de armadura: ".concat(pen(), " (Acrobacia, Furtividade e Ladinagem").concat(S.nata ? ' e Atletismo' : '', ").") + (S.arm >= 6 && !profC('p') ? ' Sem proficiência em armaduras pesadas pela classe inicial.' : '') + (S.esc > 0 && !profC('e') ? ' Sem proficiência em escudos pela classe inicial.' : '');
+    $('penh').textContent = (pesada() ? 'Armadura pesada: a Destreza NÃO soma na CA e o deslocamento cai 3 m. ' : '') + "Penalidade de armadura: ".concat(pen(), " (Acrobacia, Furtividade e Ladinagem").concat(S.nata ? ' e Atletismo' : '', ").") + (S.arm >= 6 && !profC('p') ? ' Sem proficiência em armadura pesada: a penalidade vale em todas as perícias de Força e Destreza, inclusive ataques.' : '') + (S.esc > 0 && !profC('e') ? ' Sem proficiência em escudo: a penalidade vale em todas as perícias de Força e Destreza, inclusive ataques.' : '');
     PER.forEach(function (p, i) { return $('sk' + i).textContent = sg(sk(i)); });
     S.atks.forEach(function (a, i) { $('ak' + i).textContent = 'Atacar ' + sg(skByName(a.per) + (+a.ba || 0) + eff('atq')); var b = (a.f ? at('for') : 0) + (+a.bd || 0) + eff('dano'); $('aw' + i).textContent = profAviso(a); $('dm' + i).textContent = "Dano ".concat(dd(a) || '—').concat(b ? sg(b) : '', " \u00B7 cr\u00EDt. ").concat(a.crit || '—'); });
     var esp = espUsados(), lc = limCarga();
@@ -509,7 +512,8 @@ document.addEventListener('click', function (e) {
         return;
     var a = b.dataset.a, i = +b.dataset.i, j = +b.dataset.j;
     var R = { tab: function () { tab(i); if (i == 5 || i == 6)
-            pullMesa(); },
+            pullMesa(); if (i == 6)
+            showSala(); },
         pickFoto: function () { return $('ff').click(); }, delFoto: function () { S.foto = ''; S.fotoT = ''; pFoto(); },
         autoFix: function () { var c = CSD[S.classes[0].c]; if (!c)
             return; c.f.forEach(function (n) { if (n.indexOf('/') < 0) {
@@ -524,32 +528,63 @@ document.addEventListener('click', function (e) {
         } A.forEach(function (a, i) { return S.attr[a] = cv(v[i]); }); fill(); toast('Rolagens: ' + v.join(', ') + ' — distribua como quiser'); },
         rest: function () { var L = lvl(), q = Math.floor(L * parseFloat($('cond').value)); if (eff('descMin') > 0)
             q = Math.max(q, L); S.pv = Math.min(pvMax(), (+S.pv || 0) + q); S.pm = Math.min(pmMax(), (+S.pm || 0) + q); fill(); toast('Descanso: +' + q + ' PV e +' + q + ' PM'); },
-        mEntrar: function () { return mEntrar(false); }, mCriar: function () { return mEntrar(true); }, mAtual: function () { pushMesa(); pullMesa(); }, mSair: function () { SALA = null; saveSala(); showSala(); msg(''); },
-        mLoad: function () { var f = (window.mesaData || []).filter(function (x) { return x.id == b.dataset.id; })[0]; if (f && confirm('Importar esta ficha como novo personagem seu?'))
-            swap(newId(), f.ficha); },
+        mEntrar: function () { return mEntrar(false); }, mCriar: function () { return mEntrar(true); }, mAtual: function () { pushMesa(); pullMesa(); },
+        mUsar: function () { SALA = MESAS[b.dataset.c] || SALA; saveMesas(); showSala(); pullMesa(); },
+        mSair: function () { var c = b.dataset.c; if (!confirm('Sair desta mesa neste aparelho? Suas fichas continuam guardadas na mesa.'))
+            return; delete MESAS[c]; if (SALA && SALA.c == c)
+            SALA = null; saveMesas(); showSala(); },
+        mAbrir: function () { var f = (window.mesaData || []).filter(function (x) { return x.id == b.dataset.id; })[0]; if (!f)
+            return; var own = f.jid == SALA.j, c = SALA.c; swap(f.id, f.ficha, 0, function () { S.mesa = c; S._srvT = f.t; S._lh = hsh(S); if (!own)
+            S._remoto = 1; }); $('chp').className = 'modal'; tab(0); },
+        mCopia: function () { var f = (window.mesaData || []).filter(function (x) { return x.id == b.dataset.id; })[0]; if (f)
+            swap(newId(), f.ficha, 0, function () { S.mesa = ''; S._srvT = 0; S._lh = ''; delete S._remoto; }); },
         mDel: function () { if (confirm('Remover esta ficha da mesa?'))
             api('DELETE', '?sala=' + encodeURIComponent(SALA.c) + '&id=' + encodeURIComponent(b.dataset.id), null, function () { pullMesa(); }); },
-        chars: function () { chars(); $('chp').className = 'modal on'; }, chClose: function () { $('chp').className = 'modal'; }, chNew: function () { return swap(newId(), { nome: 'Novo personagem' }); },
+        vincOn: function () { return linkTo(SALA.c); }, vincOff: function () { unlinkSrv(S.mesa, ID, S); S.mesa = ''; S._srvT = 0; S._lh = ''; save(); rVinc(); },
+        askSim: function () { $('ask').className = 'modal'; if (ASK && MESAS[ASK])
+            linkTo(ASK); }, askNao: function () { $('ask').className = 'modal'; S.recusou = ASK; save(); },
+        chars: function () { chars(); $('chp').className = 'modal on'; }, chClose: function () { $('chp').className = 'modal'; },
+        chNew: function () { return swap(newId(), { nome: b.dataset.t == 'Personagem' ? 'Novo personagem' : 'Novo ' + b.dataset.t, tipo: b.dataset.t || 'Personagem' }); },
         chOpen: function () { var d = null; try {
             d = JSON.parse(localStorage.getItem('t20ficha_' + b.dataset.id));
         }
         catch (e) { } swap(b.dataset.id, d); },
-        chDup: function () { var d = b.dataset.id == ID ? JSON.parse(JSON.stringify(S)) : JSON.parse(localStorage.getItem('t20ficha_' + b.dataset.id)); d.nome = (d.nome || 'Sem nome') + ' (cópia)'; swap(newId(), d); },
+        chDup: function () { var d = b.dataset.id == ID ? JSON.parse(JSON.stringify(S)) : JSON.parse(localStorage.getItem('t20ficha_' + b.dataset.id)); d.nome = (d.nome || 'Sem nome') + ' (cópia)'; d.mesa = ''; d._srvT = 0; d._lh = ''; delete d._remoto; swap(newId(), d); },
+        chLink: function () { var id = b.dataset.id; if (id != ID) {
+            var d = null;
+            try {
+                d = JSON.parse(localStorage.getItem('t20ficha_' + id));
+            }
+            catch (e) { }
+            swap(id, d);
+        } linkTo(SALA.c); chars(); },
+        chUnlink: function () { var id = b.dataset.id, d = id == ID ? S : JSON.parse(localStorage.getItem('t20ficha_' + id)); unlinkSrv(d.mesa, id, d); d.mesa = ''; d._srvT = 0; d._lh = ''; if (id == ID)
+            save();
+        else
+            try {
+                localStorage.setItem('t20ficha_' + id, JSON.stringify(d));
+            }
+            catch (e) { } chars(); rVinc(); },
         chDel: function () {
-            if (!confirm('Excluir este personagem?'))
+            if (!confirm('Excluir este personagem deste aparelho? Se estiver vinculado a uma mesa, ele também sai da mesa.'))
                 return;
-            var id = b.dataset.id, a = idx().filter(function (x) { return x != id; });
-            if (SALA)
-                api('DELETE', '?sala=' + encodeURIComponent(SALA.c) + '&id=' + id, null, null);
+            var id = b.dataset.id, d = null;
+            try {
+                d = id == ID ? S : JSON.parse(localStorage.getItem('t20ficha_' + id));
+            }
+            catch (e) { }
+            if (d && d.mesa)
+                unlinkSrv(d.mesa, id, d);
+            var a = idx().filter(function (x) { return x != id; });
             if (id == ID) {
-                var n = a[0], d = null;
+                var n = a[0], nd = null;
                 if (n) {
                     try {
-                        d = JSON.parse(localStorage.getItem('t20ficha_' + n));
+                        nd = JSON.parse(localStorage.getItem('t20ficha_' + n));
                     }
                     catch (e) { }
                 }
-                swap(n || newId(), d || {}, 1);
+                swap(n || newId(), nd || {}, 1);
             }
             try {
                 localStorage.removeItem('t20ficha_' + id);
@@ -691,47 +726,90 @@ $('fi').addEventListener('change', function (e) { var f = e.target.files[0]; if 
 catch (x) {
     toast('Arquivo inválido');
 } }; rd.readAsText(f); });
-var SALA = null, mesaT = null;
-try {
-    SALA = JSON.parse(localStorage.getItem('t20sala'));
+var MESAS = {}, SALA = null, JIDS = {}, mesaT = null, ASK = '';
+function ld(k, d) { try {
+    return JSON.parse(localStorage.getItem(k)) || d;
 }
-catch (e) { }
-if (location.protocol == 'file:')
+catch (e) {
+    return d;
+} }
+function loadMesas() { MESAS = ld('t20mesas', {}); JIDS = ld('t20ids', {}); var old = ld('t20sala', null); if (old && old.c && !MESAS[old.c])
+    MESAS[old.c] = old; var a = null; try {
+    a = localStorage.getItem('t20mesa_ativa');
+}
+catch (e) { } SALA = (a && MESAS[a]) || null; if (location.protocol == 'file:') {
+    MESAS = {};
     SALA = null;
-function saveSala() { try {
-    SALA ? localStorage.setItem('t20sala', JSON.stringify(SALA)) : localStorage.removeItem('t20sala');
+} }
+function saveMesas() { try {
+    localStorage.setItem('t20mesas', JSON.stringify(MESAS));
+    localStorage.setItem('t20ids', JSON.stringify(JIDS));
+    SALA ? localStorage.setItem('t20mesa_ativa', SALA.c) : localStorage.removeItem('t20mesa_ativa');
 }
 catch (e) { } }
+loadMesas();
 function msg(t) { $('ms').textContent = t; }
 function slug(s) { s = String(s || '').trim().toLowerCase(); var m = { 'á': 'a', 'à': 'a', 'â': 'a', 'ã': 'a', 'ä': 'a', 'é': 'e', 'ê': 'e', 'è': 'e', 'í': 'i', 'ì': 'i', 'ó': 'o', 'ô': 'o', 'õ': 'o', 'ò': 'o', 'ú': 'u', 'ù': 'u', 'ü': 'u', 'ç': 'c' }; return s.replace(/[^\u0000-\u007f]/g, function (c) { return m[c] || ''; }).replace(/\s+/g, '-').replace(/[^\w\-]/g, '').slice(0, 40); }
-function showSala() { $('mOut').style.display = SALA ? 'none' : ''; $('mIn').style.display = SALA ? '' : 'none'; if (SALA) {
-    $('mTit').textContent = 'Mesa: ' + (SALA.n || SALA.c);
-    $('mPapel').textContent = SALA.d ? 'Você é o Mestre: vê todas as fichas e todas as rolagens.' : 'Você é jogador: vê só a sua ficha e as suas rolagens.';
-} }
-function api(method, qs, body, cb) {
+function hsh(o) { var c = {}; for (var k in o)
+    if (k.charAt(0) != '_')
+        c[k] = o[k]; var s = JSON.stringify(c), h = 5381; for (var i = 0; i < s.length; i++)
+    h = ((h << 5) + h + s.charCodeAt(i)) | 0; return String(h); }
+function saveLocal() { try {
+    localStorage.setItem(KEY, JSON.stringify(S));
+}
+catch (e) { } }
+function api(method, qs, body, cb, cr) {
+    cr = cr || SALA;
     var x = new XMLHttpRequest();
     x.open(method, '/api/mesa' + qs);
     x.setRequestHeader('Content-Type', 'application/json');
-    if (SALA) {
-        x.setRequestHeader('X-Token', SALA.t);
-        x.setRequestHeader('X-Jid', SALA.j || '');
-        if (SALA.d)
-            x.setRequestHeader('X-Dono', SALA.d);
+    if (cr) {
+        x.setRequestHeader('X-Token', cr.t);
+        x.setRequestHeader('X-Jid', cr.j || '');
+        if (cr.d)
+            x.setRequestHeader('X-Dono', cr.d);
     }
     x.onload = function () { var j = null; try {
         j = JSON.parse(x.responseText);
     }
-    catch (e) { } if (SALA && j && (j.erro == 'token' || j.erro == 'sala_inexistente')) {
-        SALA = null;
-        saveSala();
+    catch (e) { } if (cr && j && (j.erro == 'token' || j.erro == 'sala_inexistente')) {
+        delete MESAS[cr.c];
+        if (SALA && SALA.c == cr.c)
+            SALA = null;
+        saveMesas();
         showSala();
-        msg('Sessão expirada ou mesa encerrada: entre de novo.');
+        msg('Sessão expirada ou mesa encerrada (' + (cr.n || cr.c) + '): entre de novo.');
     } cb && cb(j, x.status); };
     x.onerror = function () { cb && cb(null, 0); };
     x.send(body ? JSON.stringify(body) : null);
 }
+function showSala() {
+    var ks = Object.keys(MESAS);
+    $('mmesas').innerHTML = ks.map(function (c) { var m = MESAS[c], on = SALA && SALA.c == c; return '<div class="row"><div><b>' + esc(m.n || c) + '</b> <span class="mu">' + (m.d ? 'Mestre' : 'Jogador') + (on ? ' · ativa' : '') + '</span></div>' + (on ? '' : '<button class="b s" data-a="mUsar" data-c="' + esc(c) + '">Abrir</button>') + '<button class="b x s" data-a="mSair" data-c="' + esc(c) + '">Sair</button></div>'; }).join('') || '<p class="mu">Você ainda não está em nenhuma mesa.</p>';
+    $('mIn').style.display = SALA ? '' : 'none';
+    if (SALA) {
+        $('mTit').textContent = 'Mesa: ' + (SALA.n || SALA.c);
+        $('mPapel').textContent = SALA.d ? 'Você é o Mestre: vê todas as fichas e rolagens. Fichas de NPC e inimigos nunca aparecem para os jogadores.' : 'Você é jogador: vê só a sua ficha e as suas rolagens.';
+        rVinc();
+    }
+}
+function rVinc() {
+    var el = $('mvinc');
+    if (!SALA) {
+        el.innerHTML = '';
+        return;
+    }
+    var li = S.mesa == SALA.c, out = S.mesa && !li;
+    el.innerHTML = '<div class="card"><b>' + esc(S.nome || 'Sem nome') + '</b> <span class="mu">(' + esc(S.tipo || 'Personagem') + '; ficha aberta agora)</span><p class="mu">' + (li ? 'Vinculada a esta mesa: o Mestre a vê e as alterações sincronizam sozinhas.' : out ? 'Vinculada a outra mesa (' + esc((MESAS[S.mesa] || {}).n || S.mesa) + ').' : 'Esta ficha só existe no seu aparelho.') + '</p>' + (li ? '<button class="b x" data-a="vincOff">Tirar da mesa</button>' : '<button class="b p" data-a="vincOn">' + (out ? 'Mover para a mesa ' : 'Adicionar à mesa ') + esc(SALA.n || SALA.c) + '</button>') + '</div>';
+}
+function unlinkSrv(c, id, d) { if (!c || !MESAS[c] || (d && d._remoto))
+    return; api('DELETE', '?sala=' + encodeURIComponent(c) + '&id=' + encodeURIComponent(id), null, null, MESAS[c]); }
+function linkTo(c) { if (S.mesa && S.mesa != c)
+    unlinkSrv(S.mesa, ID, S); S.mesa = c; S.recusou = ''; S._srvT = 0; S._lh = ''; save(); pushMesa(); rVinc(); }
+function askMesa() { if (!SALA || S.mesa || S.recusou == SALA.c || S._remoto)
+    return; ASK = SALA.c; $('askT').textContent = 'Adicionar "' + (S.nome || 'esta ficha') + '" à mesa "' + (SALA.n || SALA.c) + '"?'; $('askD').textContent = SALA.d ? 'Você é o Mestre: fichas de NPC e inimigos ficam visíveis só para você, nunca para os jogadores.' : 'O Mestre poderá ver e editar esta ficha em tempo real. Se disser não, ela fica só no seu aparelho (dá para adicionar depois).'; $('ask').className = 'modal on'; }
 function mEntrar(criar) {
-    var nome = String($(criar ? 'mNomeC' : 'mNomeE').value || '').trim(), s = $(criar ? 'mSenC' : 'mSenE').value, c = slug(nome);
+    var nome = String($(criar ? 'mNomeC' : 'mNomeE').value || '').trim(), s = $(criar ? 'mSenC' : 'mSenE').value, c = slug(nome), id = JIDS[c] || {};
     if (location.protocol == 'file:')
         return msg('A mesa só funciona na versão hospedada.');
     if (c.length < 3)
@@ -739,39 +817,105 @@ function mEntrar(criar) {
     if (String(s).length < 4)
         return msg('A senha precisa ter pelo menos 4 caracteres.');
     msg('Conectando…');
-    api('POST', '', { acao: criar ? 'criar' : 'entrar', sala: c, nome: nome, senha: s, dono: criar ? '' : String($('mKeyE').value || '').trim() }, function (j, st) {
+    api('POST', '', { acao: criar ? 'criar' : 'entrar', sala: c, nome: nome, senha: s, jid: id.j || '', dono: criar ? '' : (String($('mKeyE').value || '').trim() || id.d || '') }, function (j, st) {
         if (j && j.ok) {
-            SALA = { c: c, n: j.nome || nome, t: j.token, j: j.jid, d: j.dono || '' };
-            saveSala();
+            SALA = MESAS[c] = { c: c, n: j.nome || nome, t: j.token, j: j.jid, d: j.dono || '' };
+            JIDS[c] = { j: j.jid, d: j.dono || '' };
+            saveMesas();
             $('mSenC').value = '';
             $('mSenE').value = '';
-            $('mkey').textContent = criar ? 'Chave do mestre (guarde! permite recuperar o papel de Mestre em outro aparelho): ' + j.dono : '';
+            $('mkey').textContent = criar ? 'Chave do mestre (guarde! recupera o papel de Mestre em outro aparelho): ' + j.dono : '';
             msg('');
             showSala();
-            pushMesa();
             pullMesa();
+            askMesa();
             return;
         }
         var m = { existe: 'Já existe uma mesa com esse nome.', sala_inexistente: 'Mesa não encontrada. Confira o nome ou crie a mesa.', senha: 'Senha incorreta.', senha_curta: 'A senha precisa ter pelo menos 4 caracteres.', muitas: 'Muitas tentativas. Aguarde um minuto.' };
-        msg(j ? (m[j.erro] || ('Erro do servidor: ' + j.erro)) : (st == 404 ? 'API não encontrada (/api/mesa). Confira se a pasta api está na raiz do projeto e se houve novo deploy.' : st == 0 ? 'Sem conexão com o servidor. Abra ' + location.origin + '/api/mesa?status=1 em outra aba para diagnosticar (veja as dicas do assistente).' : 'Erro do servidor (' + st + '). Veja os Logs da Vercel de /api/mesa.'));
+        msg(j ? (m[j.erro] || ('Erro do servidor: ' + j.erro)) : (st == 404 ? 'API não encontrada (/api/mesa). Confira se a pasta api está na raiz do projeto e se houve novo deploy.' : st == 0 ? 'Sem conexão com o servidor. Abra ' + location.origin + '/api/mesa?status=1 em outra aba para diagnosticar.' : 'Erro do servidor (' + st + '). Veja os Logs da Vercel de /api/mesa.'));
     });
 }
-function resumo() { return { nome: S.nome || 'Sem nome', raca: S.raca == '—' ? '' : S.raca, cls: S.classes.map(function (c) { return c.c + ' ' + c.n; }).join('/'), pv: S.pv || 0, pvM: pvMax(), pm: S.pm || 0, pmM: pmMax(), def: defesa(), foto: S.fotoT || '' }; }
-function pushMesa() { if (!SALA)
-    return; api('POST', '', { acao: 'salvar', sala: SALA.c, id: ID, resumo: resumo(), ficha: S }, function (j) { $('ms2').textContent = j && j.ok ? 'Sincronizado às ' + new Date().toLocaleTimeString() : (j && j.erro == 'limite' ? 'Jogadores só podem ter 1 ficha na mesa. Exclua a outra ou entre como Mestre.' : 'Falha ao sincronizar'); }); }
-function schedPush() { if (!SALA)
-    return; clearTimeout(mesaT); mesaT = setTimeout(pushMesa, 1500); }
+function resumo() { return { nome: S.nome || 'Sem nome', raca: S.raca == '—' ? '' : S.raca, cls: S.classes.map(function (c) { return c.c + ' ' + c.n; }).join('/'), pv: S.pv || 0, pvM: pvMax(), pm: S.pm || 0, pmM: pmMax(), def: defesa(), foto: S.fotoT || '', tipo: S.tipo || 'Personagem' }; }
+function pushMesa() { var cr = S.mesa && MESAS[S.mesa]; if (!cr)
+    return; var sent = hsh(S); api('POST', '', { acao: 'salvar', sala: cr.c, id: ID, resumo: resumo(), ficha: S }, function (j) { if (j && j.ok) {
+    S._srvT = j.t;
+    S._lh = sent;
+    saveLocal();
+    $('ms2').textContent = 'Sincronizado às ' + new Date().toLocaleTimeString();
+}
+else if (j && j.erro == 'limite') {
+    S.mesa = '';
+    S.recusou = cr.c;
+    saveLocal();
+    rVinc();
+    toast('Jogadores só podem ter 1 ficha por mesa. Esta ficha ficou só no seu aparelho.');
+}
+else
+    $('ms2').textContent = 'Falha ao sincronizar'; }, cr); }
+function schedPush() { var cr = S.mesa && MESAS[S.mesa]; if (!cr || hsh(S) == S._lh)
+    return; clearTimeout(mesaT); mesaT = setTimeout(function () { mesaT = null; pushMesa(); }, 1500); }
+function syncCur() {
+    var cr = S.mesa && MESAS[S.mesa];
+    if (!cr || mesaT || document.hidden)
+        return;
+    api('GET', '?sala=' + encodeURIComponent(cr.c) + '&id=' + encodeURIComponent(ID), null, function (j) {
+        if (!j || j.item === undefined)
+            return;
+        var r = j.item;
+        if (!r) {
+            if (S._srvT) {
+                S.mesa = '';
+                S._srvT = 0;
+                S._lh = '';
+                saveLocal();
+                rVinc();
+                toast('Esta ficha foi removida da mesa.');
+            }
+            else
+                pushMesa();
+            return;
+        }
+        if (r.t > (S._srvT || 0)) {
+            var nf = Object.assign(blank(), r.ficha);
+            if (hsh(nf) == hsh(S)) {
+                S._srvT = r.t;
+                S._lh = hsh(S);
+                saveLocal();
+                return;
+            }
+            if (hsh(S) != S._lh)
+                return;
+            var ae = document.activeElement;
+            if (ae && /INPUT|TEXTAREA|SELECT/.test(ae.tagName))
+                return;
+            var rem = S._remoto, mesa = S.mesa;
+            S = nf;
+            S._id = ID;
+            S.mesa = mesa;
+            if (rem)
+                S._remoto = 1;
+            S._srvT = r.t;
+            S._lh = hsh(S);
+            saveLocal();
+            rAll();
+            toast('Ficha atualizada ' + (cr.d ? 'pelo jogador.' : 'pelo Mestre.'));
+        }
+    }, cr);
+}
 function pullMesa() { if (!SALA)
     return; api('GET', '?sala=' + encodeURIComponent(SALA.c), null, function (j) { if (j && j.fichas) {
     rMesa(j.fichas);
     rLog(j.log || []);
 } }); }
-function rMesa(l) { window.mesaData = l; $('mlist').innerHTML = l.map(function (f) { var r = f.resumo || {}, ft = /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(r.foto || '') ? r.foto : '', meu = f.jid == SALA.j; return '<div class="card"><div class="row"><div class="s tk" style="background-image:' + (ft ? 'url(' + ft + ')' : 'none') + '"></div><div><b>' + esc(r.nome) + (meu ? ' (sua)' : '') + '</b> <span class="mu">' + esc(r.raca) + ' ' + esc(r.cls) + '</span><div>PV ' + r.pv + '/' + r.pvM + ' · PM ' + r.pm + '/' + r.pmM + ' · CA ' + r.def + '</div><div class="mu">' + new Date(f.t).toLocaleString() + '</div></div></div><div class="row">' + (SALA.d && !meu ? '<button class="b" data-a="mLoad" data-id="' + esc(f.id) + '">Importar cópia</button>' : '') + ((meu || SALA.d) ? '<button class="b x" data-a="mDel" data-id="' + esc(f.id) + '">Remover da mesa</button>' : '') + '</div></div>'; }).join('') || '<p class="mu">Nenhuma ficha na mesa ainda.</p>'; }
+function rMesa(l) { window.mesaData = l; $('mlist').innerHTML = l.map(function (f) { var r = f.resumo || {}, ft = /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(r.foto || '') ? r.foto : '', meu = f.jid == SALA.j; return '<div class="card"><div class="row"><div class="s tk" style="background-image:' + (ft ? 'url(' + ft + ')' : 'none') + '"></div><div><b>' + esc(r.nome) + (meu ? ' (sua)' : '') + '</b> <span class="mu">' + esc(r.tipo || 'Personagem') + ' · ' + esc(r.raca) + ' ' + esc(r.cls) + '</span><div>PV ' + r.pv + '/' + r.pvM + ' · PM ' + r.pm + '/' + r.pmM + ' · CA ' + r.def + '</div><div class="mu">' + new Date(f.t).toLocaleString() + '</div></div></div><div class="row"><button class="b p" data-a="mAbrir" data-id="' + esc(f.id) + '">' + (SALA.d && !meu ? 'Abrir e editar' : 'Abrir') + '</button>' + (SALA.d ? '<button class="b" data-a="mCopia" data-id="' + esc(f.id) + '">Copiar</button>' : '') + ((meu || SALA.d) ? '<button class="b x" data-a="mDel" data-id="' + esc(f.id) + '">Remover da mesa</button>' : '') + '</div></div>'; }).join('') || '<p class="mu">Nenhuma ficha na mesa ainda.</p>'; }
 function rLog(l) { $('mlog').innerHTML = l.map(function (e) { return '<div class="lg"><b>' + esc(e.nome) + '</b> ' + esc(e.txt) + ' <span class="mu">' + new Date(e.t).toLocaleTimeString() + '</span></div>'; }).join('') || '<p class="mu">Nenhuma rolagem registrada.</p>'; }
-function logRoll(t) { if (!SALA)
-    return; api('POST', '', { acao: 'rolar', sala: SALA.c, nome: S.nome || 'Sem nome', txt: t }, null); }
-setInterval(function () { if (SALA && ($('s5').className.indexOf('on') >= 0 || $('s6').className.indexOf('on') >= 0))
+function logRoll(t) { var cr = S.mesa && MESAS[S.mesa]; if (!cr)
+    return; api('POST', '', { acao: 'rolar', sala: cr.c, nome: S.nome || 'Sem nome', txt: t }, null, cr); }
+setInterval(function () { if (!document.hidden && SALA && ($('s5').className.indexOf('on') >= 0 || $('s6').className.indexOf('on') >= 0))
     pullMesa(); }, 6000);
+setInterval(syncCur, 20000);
+document.addEventListener('visibilitychange', function () { if (!document.hidden)
+    syncCur(); });
 function newId() { return 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
 function idx() { var a = []; try {
     a = JSON.parse(localStorage.getItem('t20idx')) || [];
@@ -791,15 +935,34 @@ catch (e) { } if (a.indexOf(ID) < 0)
     localStorage.setItem('t20idx', JSON.stringify(a));
 }
 catch (e) { } return a; }
-function swap(id, data, skip) { if (!skip)
-    save(); ID = id; KEY = 't20ficha_' + id; try {
+function swap(id, data, skip, after) { if (!skip)
+    save(); if (mesaT) {
+    clearTimeout(mesaT);
+    mesaT = null;
+    pushMesa();
+} ID = id; KEY = 't20ficha_' + id; try {
     localStorage.setItem('t20ficha_last', id);
 }
-catch (e) { } S = Object.assign(blank(), data || {}); S._id = id; save(); idx(); rAll(); chars(); tab(0); pushMesa(); }
-function chars() { var a = idx().filter(function (id) { return id == ID || localStorage.getItem('t20ficha_' + id); }); $('cl').innerHTML = a.map(function (id) { var f = {}; try {
-    f = id == ID ? S : JSON.parse(localStorage.getItem('t20ficha_' + id)) || {};
+catch (e) { } S = Object.assign(blank(), data || {}); S._id = id; if (after)
+    after(); save(); idx(); rAll(); chars(); tab(0); rVinc(); askMesa(); syncCur(); }
+function chars() {
+    var rows = idx().filter(function (id) { return id == ID || localStorage.getItem('t20ficha_' + id); }).map(function (id) { var f = {}; try {
+        f = id == ID ? S : JSON.parse(localStorage.getItem('t20ficha_' + id)) || {};
+    }
+    catch (e) { } return { id: id, f: f }; });
+    rows.sort(function (x, y) { return String(x.f.mesa || '~').localeCompare(String(y.f.mesa || '~')); });
+    var last = null, h = '';
+    rows.forEach(function (r) {
+        var f = r.f, m = f.mesa ? ((MESAS[f.mesa] || {}).n || f.mesa) : '', g = f.mesa ? 'Mesa: ' + m : 'Só neste aparelho';
+        if (g != last) {
+            h += '<h3 style="margin:10px 0 6px">' + esc(g) + '</h3>';
+            last = g;
+        }
+        var ft = /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(f.fotoT || '') ? f.fotoT : '';
+        h += '<div class="card"><div class="row"><div class="s tk" style="background-image:' + (ft ? 'url(' + ft + ')' : 'none') + '"></div><div><b>' + esc(f.nome || 'Sem nome') + (r.id == ID ? ' (aberta)' : '') + '</b> <span class="mu">' + esc(f.tipo || 'Personagem') + (f._remoto ? ' · ficha de jogador' : '') + '</span><div class="mu">' + esc((f.raca && f.raca != '—' ? f.raca + ' ' : '') + (f.classes || []).map(function (c) { return c.c + ' ' + c.n; }).join('/')) + '</div></div></div><div class="row">' + (r.id == ID ? '' : '<button class="b" data-a="chOpen" data-id="' + esc(r.id) + '">Abrir</button>') + '<button class="b" data-a="chDup" data-id="' + esc(r.id) + '">Duplicar</button>' + (f.mesa ? '<button class="b" data-a="chUnlink" data-id="' + esc(r.id) + '">Tirar da mesa</button>' : (SALA ? '<button class="b" data-a="chLink" data-id="' + esc(r.id) + '">Adicionar à mesa ' + esc(SALA.n || SALA.c) + '</button>' : '')) + '<button class="b x" data-a="chDel" data-id="' + esc(r.id) + '">Excluir</button></div></div>';
+    });
+    $('cl').innerHTML = h || '<p class="mu">Nenhuma ficha.</p>';
 }
-catch (e) { } var ft = /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(f.fotoT || '') ? f.fotoT : ''; return '<div class="card"><div class="row"><div class="s tk" style="background-image:' + (ft ? 'url(' + ft + ')' : 'none') + '"></div><div><b>' + esc(f.nome || 'Sem nome') + (id == ID ? ' (aberta)' : '') + '</b><div class="mu">' + esc((f.raca && f.raca != '—' ? f.raca + ' ' : '') + (f.classes || []).map(function (c) { return c.c + ' ' + c.n; }).join('/')) + '</div></div></div><div class="row">' + (id == ID ? '' : '<button class="b" data-a="chOpen" data-id="' + esc(id) + '">Abrir</button>') + '<button class="b" data-a="chDup" data-id="' + esc(id) + '">Duplicar</button><button class="b x" data-a="chDel" data-id="' + esc(id) + '">Excluir</button></div></div>'; }).join(''); }
 $('modo').addEventListener('change', function (e) { MODO = +e.target.value; e.target.className = MODO ? 'on' : ''; });
 function sq(im, n, q) { var c = document.createElement('canvas'); c.width = c.height = n; var s = Math.min(im.width, im.height); c.getContext('2d').drawImage(im, (im.width - s) / 2, (im.height - s) / 2, s, s, 0, 0, n, n); return c.toDataURL('image/jpeg', q); }
 function pFoto() { ['foto', 'hfoto'].forEach(function (id) { var a = $(id); a.style.backgroundImage = S.foto ? 'url(' + S.foto + ')' : 'none'; a.textContent = S.foto ? '' : '🐉'; }); }
@@ -810,8 +973,7 @@ rTabs();
 rAll();
 rHist();
 showSala();
-if (SALA) {
-    pushMesa();
+syncCur();
+if (SALA)
     pullMesa();
-}
 </script></body></html>
